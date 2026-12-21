@@ -46,6 +46,27 @@ The SDK uses your Pluggy credentials:
 
 If you don’t have credentials yet, generate them in the Pluggy dashboard and refer to the docs for environment setup.
 
+### Client certificate (mTLS)
+
+If your application has a client certificate registered in the Dashboard, the client secret alone is no longer accepted. Pass the certificate and its private key:
+
+```ts
+import { readFileSync } from 'fs'
+import { PluggyClient } from 'pluggy-sdk'
+
+const client = new PluggyClient({
+  clientId: process.env.PLUGGY_CLIENT_ID!,
+  clientSecret: process.env.PLUGGY_CLIENT_SECRET!,
+  clientCertificate: {
+    cert: readFileSync('/etc/pluggy/client.crt'),
+    key: readFileSync('/etc/pluggy/client.key'),
+    // passphrase: process.env.PLUGGY_CLIENT_KEY_PASSPHRASE, // only if the key is encrypted
+  },
+})
+```
+
+The certificate also applies to `client.payments`. With `clientCertificate` set, the default base URL is `https://matls-api.pluggy.ai`. If you set `baseUrl` or `PLUGGY_API_URL`, point it to that host: `https://api.pluggy.ai` never asks for the certificate, so requests to it are rejected with `403 CLIENT_CERTIFICATE_REQUIRED`. See the [client certificates guide](https://docs.pluggy.ai/docs/security/client-certificates).
+
 ## Core API examples
 
 ### Create a Connect Token

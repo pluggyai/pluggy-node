@@ -12,6 +12,19 @@ const _30_SECONDS = 30 * 1000
 
 type QueryParameters = { [key: string]: number | number[] | string | string[] | boolean }
 
+const DEFAULT_API_URL = 'https://api.pluggy.ai'
+/** Same API, behind a load balancer that asks for a client certificate (mTLS). */
+const MTLS_API_URL = 'https://matls-api.pluggy.ai'
+
+export type ClientCertificate = {
+  /** Certificate registered for the application in the Dashboard, in PEM format */
+  cert: string | Buffer
+  /** Private key of the certificate, in PEM format. It is never sent to Pluggy. */
+  key: string | Buffer
+  /** Passphrase of the private key, when it is encrypted */
+  passphrase?: string
+}
+
 export type ClientParams = {
   /** Pluggy Client ID */
   clientId: string
@@ -19,6 +32,11 @@ export type ClientParams = {
   clientSecret: string
   /** API base URL. Takes precedence over the PLUGGY_API_URL environment variable. */
   baseUrl?: string
+  /**
+   * Client certificate to present on every request (mTLS). When it is set, the default API base
+   * URL is https://matls-api.pluggy.ai, the only host that asks for the certificate.
+   */
+  clientCertificate?: ClientCertificate
 }
 
 /**
@@ -50,13 +68,21 @@ export class BaseApi {
   protected clientId: string
   protected clientSecret: string
   protected baseUrl?: string
+  protected clientCertificate?: ClientCertificate
   protected defaultHeaders: Record<string, string>
   protected serviceInstance: Got
 
   constructor(params: ClientParams) {
-    const { clientId, clientSecret, baseUrl } = params
+    const { clientId, clientSecret, baseUrl, clientCertificate } = params
     const { PLUGGY_API_URL } = process.env
-    this.baseUrl = (baseUrl || PLUGGY_API_URL || 'https://api.pluggy.ai').replace(/\/+$/, '')
+
+    if (clientCertificate && !(clientCertificate.cert && clientCertificate.key)) {
+      throw new Error('clientCertificate requires both cert and key')
+    }
+    this.clientCertificate = clientCertificate
+
+    const defaultUrl = clientCertificate ? MTLS_API_URL : DEFAULT_API_URL
+    this.baseUrl = (baseUrl || PLUGGY_API_URL || defaultUrl).replace(/\/+$/, '')
 
     if (clientSecret && clientId) {
       this.clientId = clientId
@@ -78,6 +104,13 @@ export class BaseApi {
     if (!this.serviceInstance) {
       const apiOrigin = new URL(this.baseUrl).origin
       this.serviceInstance = got.extend({
+        ...(this.clientCertificate && {
+          https: {
+            certificate: this.clientCertificate.cert,
+            key: this.clientCertificate.key,
+            passphrase: this.clientCertificate.passphrase,
+          },
+        }),
         headers: this.defaultHeaders,
         responseType: 'json',
         parseJson: deserializeJSONWithDates,
