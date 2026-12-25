@@ -33,21 +33,7 @@ minimumReleaseAgeIgnoreMissingTime: true
 # the standard `@pluggyai/*` wildcard from the skill template is
 # omitted here; re-add it the first time we pull one in.)
 #
-minimumReleaseAgeExclude:
-  # Remove after 2026-11-11 — GHSA-3g3m-2fjr-6pw4 (MODERATE), fixed in
-  # glob 14.0.2 (published 2026-10-27). Jest 30.5.2 is already the latest
-  # release but still declares ^13.0.6, so the fixed major is forced below.
-  # path-scurry 3.0.0 is a new dependency of the fixed glob major and was
-  # published the same day.
-  - glob@14.0.2
-  - path-scurry@3.0.0
-  # Remove after 2026-11-11 — GHSA-g3hv-75wg-m249 (MODERATE), fixed in
-  # minimatch 11.0.1 (published 2026-10-27). The latest ESLint and
-  # typescript-eslint parents still declare ^10.x, so the fixed major is
-  # forced below. @isaacs/nonrecursive-glob-match 1.0.1 is a new dependency
-  # of that fixed major and was published the same day.
-  - minimatch@11.0.1
-  - '@isaacs/nonrecursive-glob-match@1.0.1'
+minimumReleaseAgeExclude: []
 
 # With exact pins in `package.json` (enforced by `savePrefix: ""`
 # below) there is only one version that satisfies each dep, so this
@@ -172,16 +158,18 @@ overrides:
   # fix those pins existed for.
   #
   # glob — AbortSignal cancellation bypass that can continue filesystem
-  # traversal after timeout (GHSA-3g3m-2fjr-6pw4, MODERATE). The vulnerable
+  # traversal after timeout (GHSA-3g3m-2fjr-6pw4, MODERATE), and two `ignore`
+  # pattern issues fixed in 14.0.6 (GHSA-qxr8-q827-836c, GHSA-c6wh-w8c3-cv3g). The vulnerable
   # 10.x and 13.x lines reach us through Jest 30.5.2, which is already the
   # latest release and still requires ^13.0.6. Force the first fixed version
   # until Jest moves to the 14.x line.
-  glob: '14.0.2'
+  glob: '14.0.9'
   # minimatch — globparts amplification DoS (GHSA-g3hv-75wg-m249,
-  # MODERATE). ESLint 10.13.0 and typescript-eslint 8.72.0 are the latest
+  # MODERATE), plus GHSA-cf2h-pxjq-68xw (HIGH, fixed in 11.0.7) and
+  # GHSA-c859-jr93-m5j4 (MODERATE, fixed in 11.0.8). ESLint 10.13.0 and typescript-eslint 8.72.0 are the latest
   # parents but still require ^10.x; glob 14 also uses the 11.x API. Force
   # the first fixed version until every parent accepts it naturally.
-  minimatch: '11.0.1'
+  minimatch: '11.0.12'
   # js-yaml — two DoS advisories, both reaching us only through the
   # jest tree (@istanbuljs/load-nyc-config, unmaintained and pinned to
   # ^3.13.1) and the semantic-release tree (cosmiconfig@9, ^4.1.0).
