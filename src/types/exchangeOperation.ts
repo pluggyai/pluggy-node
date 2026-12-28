@@ -2,11 +2,11 @@ import { CurrencyCode } from './common'
 
 export const EXCHANGE_OPERATION_TYPES = ['BUY', 'SELL'] as const
 /**
- * Type of operation: the value the institution reports.
+ * Type of operation: the value the institution reports. Others can appear: handle unknown strings.
  * - `BUY`: Reported as a purchase of foreign currency
  * - `SELL`: Reported as a sale of foreign currency
  */
-export type ExchangeOperationType = typeof EXCHANGE_OPERATION_TYPES[number]
+export type ExchangeOperationType = typeof EXCHANGE_OPERATION_TYPES[number] | (string & {})
 
 export const EXCHANGE_OPERATION_EVENT_TYPES = [
   'CONTRACTING', // The operation was contracted
