@@ -37,6 +37,7 @@ Without credentials each spec auto-skips via `describe.skip`, so the suite is sa
 | `identity.test.ts` | `fetchIdentityByItemId`, `fetchIdentity` | Yes |
 | `consents.test.ts` | `fetchConsents`, `fetchConsent` | Yes |
 | `loans.test.ts` | `fetchLoans`, `fetchLoan` | Yes |
+| `exchangeOperations.test.ts` | `fetchExchangeOperations`, `fetchExchangeOperation` (by id only if the sandbox returns data) | Yes |
 | `bills.test.ts` | `fetchCreditCardBills`, `fetchCreditCardBill` (skip if sandbox has no CREDIT account) | Yes |
 | `errors.test.ts` | 4xx responses for known-bad ids on `fetchItem` / `fetchAccount` / `fetchTransaction` / `fetchConnector` | No |
 
