@@ -126,8 +126,7 @@ const page = await client.fetchTransactionsCursor(account.id, {
 // Manual pagination: follow the cursor until `next` is null
 let cursor = page.next
 while (cursor) {
-  const url = new URL(cursor)
-  const after = url.searchParams.get('after')!
+  const after = new URLSearchParams(cursor).get('after')!
   const next = await client.fetchTransactionsCursor(account.id, {
     dateFrom: '2024-01-01',
     after,

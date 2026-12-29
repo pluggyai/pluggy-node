@@ -68,6 +68,8 @@ export type ItemProductsStatusDetail = {
   paymentData: ItemProductState | null
   /** Collection details for 'LOAN' product, or null if it was not requested at all. */
   loans: ItemProductState | null
+  /** Collection details for 'EXCHANGE_OPERATIONS' product, or null if it was not requested at all. May be absent. */
+  exchangeOperations?: ItemProductState | null
   /** Collection details for 'ACCOUNT_STATEMENTS' product, or null if it was not requested at all. */
   accountStatements: ItemProductState | null
 }
