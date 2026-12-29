@@ -48,7 +48,7 @@ If you don’t have credentials yet, generate them in the Pluggy dashboard and r
 
 ### Client certificate (mTLS)
 
-To use mTLS, enable it for your application in the Dashboard and register a certificate there. Then pass the certificate and its private key:
+To use mTLS, enable it for your application in the Dashboard, send your CSR there and download the certificate Pluggy issues. Then pass the certificate and its private key:
 
 ```ts
 import { readFileSync } from 'fs'
@@ -58,8 +58,8 @@ const client = new PluggyClient({
   clientId: process.env.PLUGGY_CLIENT_ID!,
   clientSecret: process.env.PLUGGY_CLIENT_SECRET!,
   clientCertificate: {
-    cert: readFileSync('/etc/pluggy/client.crt'),
-    key: readFileSync('/etc/pluggy/client.key'),
+    cert: readFileSync('/etc/pluggy/pluggy.crt'),
+    key: readFileSync('/etc/pluggy/pluggy.key'),
     // passphrase: process.env.PLUGGY_CLIENT_KEY_PASSPHRASE, // only if the key is encrypted
   },
 })
