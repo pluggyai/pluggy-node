@@ -26,6 +26,7 @@ export const PRODUCT_TYPES = [
   'MOVE_SECURITY',
   'LOANS',
   'ACCOUNT_STATEMENTS',
+  'EXCHANGE_OPERATIONS',
 ] as const
 
 export type ProductType = typeof PRODUCT_TYPES[number]

@@ -77,6 +77,7 @@ Current SDK methods in `client.ts` (PluggyClient):
 | Investments | `fetchInvestments()`, `fetchInvestment()` | /investments |
 | Investment Transactions | `fetchInvestmentTransactions()`, `fetchAllInvestmentTransactions()` | GET /investments/{id}/transactions |
 | Loans | `fetchLoans()`, `fetchLoan()` | /loans |
+| Exchange Operations | `fetchExchangeOperations()` (cursor page), `fetchExchangeOperation()` | /exchange-operations |
 | Consents | `fetchConsents()`, `fetchConsent()` | /consents |
 | Identity | `fetchIdentity()`, `fetchIdentityByItemId()` | /identity |
 | Credit Card Bills | `fetchCreditCardBills()`, `fetchCreditCardBill()` | /bills |

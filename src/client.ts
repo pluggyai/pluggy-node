@@ -37,6 +37,8 @@ import {
   MerchantsResponse,
   ClientCategoryRule,
   CreateClientCategoryRule,
+  ExchangeOperation,
+  ExchangeOperationCursorFilters,
   BoletoConnection,
   CreateBoletoConnection,
   CreateBoletoConnectionFromItem,
@@ -294,7 +296,7 @@ export class PluggyClient extends BaseApi {
    * Fetch transactions from an account using cursor-based pagination
    * @param accountId The account id
    * @param {TransactionCursorFilters} options Optional filters (dateFrom, createdAtFrom, after cursor)
-   * @returns {CursorPageResponse<Transaction>} object with results and next cursor link
+   * @returns {CursorPageResponse<Transaction>} object with results and the `next` page query string
    */
   async fetchTransactionsCursor(
     accountId: string,
@@ -456,6 +458,30 @@ export class PluggyClient extends BaseApi {
    */
   async fetchLoan(id: string): Promise<Loan> {
     return await this.createGetRequest(`loans/${this.pathId(id)}`)
+  }
+
+  /**
+   * Fetch a page of the exchange operations of an Item using cursor-based pagination, the most
+   * recently collected first
+   * @param itemId The Item id
+   * @param {ExchangeOperationCursorFilters} options Optional filters (after cursor)
+   * @returns {CursorPageResponse<ExchangeOperation>} object with results and the `next` page query
+   *   string (e.g. `?itemId=<id>&after=<cursor>`), or null on the last page
+   */
+  async fetchExchangeOperations(
+    itemId: string,
+    options: ExchangeOperationCursorFilters = {}
+  ): Promise<CursorPageResponse<ExchangeOperation>> {
+    return await this.createGetRequest('exchange-operations', { ...options, itemId })
+  }
+
+  /**
+   * Fetch an exchange operation by id
+   * @param id The exchange operation id
+   * @returns {ExchangeOperation} an exchange operation object
+   */
+  async fetchExchangeOperation(id: string): Promise<ExchangeOperation> {
+    return await this.createGetRequest(`exchange-operations/${this.pathId(id)}`)
   }
 
   /**
