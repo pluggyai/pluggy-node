@@ -155,6 +155,29 @@ export type WebhookEventPayload = {
       scheduledPaymentId: string
     }
     | {
+      event:
+      | 'automatic_pix_payment/created'
+      | 'automatic_pix_payment/completed'
+      | 'automatic_pix_payment/error'
+      | 'automatic_pix_payment/canceled'
+      /** Primary identifier of the Pix Automático payment request (the authorization) */
+      paymentRequestId: string
+      /** Your id of the payment request: the same on every charge of the authorization */
+      clientPaymentId: string | null
+      /** Primary identifier of the charge, unique for each one. Use it to reconcile each charge */
+      automaticPixPaymentId: string
+      /** Your id of this charge, sent when scheduling it; null when the charge has none (first payment, scheduler) */
+      scheduleClientPaymentId: string | null
+      /** Sent when the charge is completed */
+      endToEndId?: string
+      /** Sent on automatic_pix_payment/error when the institution returned a reason */
+      error?: {
+        code: string
+        description: string
+        detail: string
+      }
+    }
+    | {
       event: 'payment_request/updated'
       paymentRequestId: string
       data: {
