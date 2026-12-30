@@ -5,5 +5,6 @@ module.exports = {
     '^.+.tsx?$': ['ts-jest', {}],
   },
   setupFiles: ['<rootDir>/tests/setupTests.ts'],
+  setupFilesAfterEnv: ['<rootDir>/tests/restoreNock.ts'],
   testMatch: ['<rootDir>/tests/**/*.test.ts'],
 }
